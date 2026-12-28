@@ -1,0 +1,14 @@
+{
+  "business": "Traveling Star LLC",
+  "owner": "Arthur Lee Davis",
+  "phone_main": "252-969-2444",
+  "phone_text": "252-886-5996",
+  "areas": ["Rocky Mount", "Wilson", "Greenville", "Tarboro", "Raleigh-Durham"],
+  "services": ["Contracts", "Rubbish removal", "Pickups", "Drop-offs", "Deliveries", "Pre-booked rides"],
+  "announcement": "Earth Ruler clothing coming soon.",
+  "books": [
+    {"title": "Little Lanterns", "price": "$11.50", "link": "https://www.amazon.com/dp/B0HMZTLRKQ"},
+    {"title": "Torch-Bearers", "price": "$13.50", "link": "https://www.amazon.com/dp/B0HNH1LK61"},
+    {"title": "Still Burning", "price": "$15.00", "link": "https://www.amazon.com/dp/B0HMZR3RCJ"}
+  ]
+}
