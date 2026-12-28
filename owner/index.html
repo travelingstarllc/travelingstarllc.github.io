@@ -6,32 +6,41 @@
 <title>Owner Sign-In — Traveling Star LLC</title>
 <style>
 body{margin:0;font-family:Georgia,serif;background:#0b1e3a;color:#f5f0e1;}
-.wrap{max-width:520px;margin:0 auto;padding:32px 20px 60px;}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 60px;}
 h1{color:#d4af37;font-size:26px;text-align:center;margin:10px 0 4px;}
-.sub{text-align:center;color:#cfd8e3;font-size:15px;margin-bottom:24px;}
-.card{background:#10294f;border:1px solid #d4af37;border-radius:10px;padding:22px;}
-label{display:block;font-size:14px;color:#d4af37;margin:14px 0 6px;}
-input,textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:6px;border:1px solid #3a5a8c;background:#0b1e3a;color:#fff;font-size:16px;}
-button{width:100%;margin-top:20px;padding:14px;background:#d4af37;color:#0b1e3a;border:none;border-radius:6px;font-size:17px;font-weight:bold;cursor:pointer;}
-.msg{margin-top:14px;font-size:14px;color:#ffb3b3;min-height:18px;text-align:center;}
-.codebox{background:#000;color:#7CFC98;font-family:monospace;font-size:12px;word-break:break-all;padding:12px;border-radius:6px;margin-top:12px;}
-.sec{margin-top:18px;border-top:1px solid #3a5a8c;padding-top:12px;}
-.sec h2{color:#d4af37;font-size:18px;margin:0 0 8px;}
-.row{font-size:15px;margin:5px 0;}
-.row b{color:#fff;}
-a{color:#d4af37;}
+.sub{text-align:center;color:#cfd8e3;font-size:15px;margin-bottom:22px;}
+.card{background:#10294f;border:1px solid #d4af37;border-radius:10px;padding:20px;}
+label{display:block;font-size:14px;color:#d4af37;margin:12px 0 5px;}
+input,textarea,select{width:100%;box-sizing:border-box;padding:11px;border-radius:6px;border:1px solid #3a5a8c;background:#0b1e3a;color:#fff;font-size:15px;}
+button{width:100%;margin-top:16px;padding:13px;background:#d4af37;color:#0b1e3a;border:none;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer;}
+button.small{width:auto;padding:7px 13px;font-size:13px;margin-top:6px;}
+button.ghost{background:#0b1e3a;color:#d4af37;border:1px solid #d4af37;}
+.msg{margin-top:12px;font-size:14px;color:#ffb3b3;min-height:18px;text-align:center;}
+.codebox{background:#000;color:#7CFC98;font-family:monospace;font-size:12px;word-break:break-all;padding:12px;border-radius:6px;margin-top:12px;white-space:pre-wrap;}
 .hide{display:none;}
 .small{font-size:13px;color:#cfd8e3;}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.tabs button{width:auto;margin-top:0;padding:9px 12px;font-size:14px;background:#0b1e3a;color:#d4af37;border:1px solid #d4af37;}
+.tabs button.on{background:#d4af37;color:#0b1e3a;}
+.sec h2{color:#d4af37;font-size:20px;margin:4px 0 8px;}
+.stats{display:flex;flex-wrap:wrap;gap:10px;}
+.stat{flex:1 1 40%;background:#0b1e3a;border:1px solid #3a5a8c;border-radius:8px;padding:12px;text-align:center;}
+.stat b{display:block;font-size:24px;color:#d4af37;}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+td,th{border-bottom:1px solid #3a5a8c;padding:7px 5px;text-align:left;vertical-align:top;}
+.item{border:1px solid #3a5a8c;border-radius:8px;padding:10px;margin-top:10px;}
+a{color:#d4af37;}
+.attn{background:#3a2a0b;border:1px solid #d4af37;border-radius:8px;padding:12px;font-size:14px;}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Traveling Star LLC</h1>
-<div class="sub">Owner Sign-In — Website Settings</div>
+<div class="sub">Owner Sign-In — Administration Board</div>
 
 <div class="card" id="setupCard">
 <h2 style="color:#d4af37;margin-top:0;">Set up your owner sign-in</h2>
-<p class="small">This is the first time. Choose your own username and password for your website settings. Your password is never sent anywhere — this page turns it into a lock code, and only the lock code goes into the site.</p>
+<p class="small">This is the first time. Choose your own username and password for your website board. Your password is never sent anywhere — this page turns it into a lock code, and only the lock code goes into the site.</p>
 <label>Your username</label>
 <input id="su_user" autocomplete="username">
 <label>Your password</label>
@@ -51,24 +60,127 @@ a{color:#d4af37;}
 <input id="li_user" autocomplete="username">
 <label>Password</label>
 <input id="li_pass" type="password" autocomplete="current-password">
-<button onclick="doLogin()">Sign in to my settings</button>
+<button onclick="doLogin()">Sign in to my board</button>
 <div class="msg" id="li_msg"></div>
 </div>
 
 <div class="card hide" id="roomCard">
-<h2 style="color:#d4af37;margin-top:0;">Your Website Settings</h2>
-<div id="settingsView"></div>
-<div class="sec">
-<h2>Announcement on the website</h2>
-<textarea id="ann_edit" rows="2"></textarea>
-<button onclick="prepareUpdate()">Prepare this update</button>
+<h2 style="color:#d4af37;margin-top:0;">Administration Board — Traveling Star LLC</h2>
+<p class="small">Your whole board, the way you run it. Work any room, then tap "Prepare my update" at the bottom and give the update text to King Akbar — he puts it live on the website, word for word.</p>
+<div class="tabs" id="tabs"></div>
+
+<div class="sec" id="sec-overview">
+<h2>Overview — Owner's View</h2>
+<div class="stats">
+<div class="stat"><b id="st_req">–</b>Total ride requests</div>
+<div class="stat"><b id="st_pen">–</b>Pending approval</div>
+<div class="stat"><b id="st_drv">–</b>Active drivers</div>
+<div class="stat"><b id="st_veh">–</b>Vehicles</div>
+</div>
+<div class="attn" id="attn" style="margin-top:14px;"></div>
+<label>Quick actions</label>
+<button class="small" onclick="show('requests')">Review pending ride requests</button>
+<button class="small" onclick="show('drivers')">Manage drivers</button>
+<button class="small" onclick="show('vehicles')">Add vehicle</button>
+<button class="small" onclick="show('settings')">Open owner Settings</button>
+</div>
+
+<div class="sec hide" id="sec-requests">
+<h2>Ride Requests</h2>
+<label>Search</label><input id="rq_search" placeholder="Search customer, location, or id…" oninput="drawRequests()">
+<label><input type="checkbox" id="rq_pend" style="width:auto;" onchange="drawRequests()"> Only pending approval</label>
+<label><input type="checkbox" id="rq_unas" style="width:auto;" onchange="drawRequests()"> Only unassigned</label>
+<div id="rq_list"></div>
+<label>Add a ride request — ID</label><input id="rq_id">
+<label>Date</label><input id="rq_date">
+<label>Passengers</label><input id="rq_pax" type="number" value="1">
+<button class="small" onclick="addRequest()">Add ride request</button>
+</div>
+
+<div class="sec hide" id="sec-drivers">
+<h2>Drivers</h2>
+<div id="dr_list"></div>
+<label>Add a driver — Name</label><input id="dr_name">
+<label>Contact number</label><input id="dr_contact">
+<button class="small" onclick="addDriver()">Add driver</button>
+</div>
+
+<div class="sec hide" id="sec-vehicles">
+<h2>Vehicles</h2>
+<div id="vh_list"></div>
+<label>Add a vehicle — Name</label><input id="vh_name">
+<label>Type</label><input id="vh_type">
+<label>Seats</label><input id="vh_seats" type="number" value="4">
+<button class="small" onclick="addVehicle()">Add vehicle</button>
+</div>
+
+<div class="sec hide" id="sec-dispatch">
+<h2>Dispatch Status</h2>
+<div id="dp_list"></div>
+<button class="small" onclick="drawDispatch()">Refresh</button>
+</div>
+
+<div class="sec hide" id="sec-content">
+<h2>Website Content</h2>
+<label>Services on the website</label>
+<div id="ct_list"></div>
+<label>Add a service — Title</label><input id="ct_title">
+<label>Kind</label><input id="ct_kind" placeholder="Standard or Pre-booked">
+<button class="small" onclick="addContentService()">Add service</button>
+<label>Social links — Facebook</label><input id="so_fb">
+<label>Instagram</label><input id="so_ig">
+<label>TikTok</label><input id="so_tt">
+<label>YouTube</label><input id="so_yt">
+<label>X</label><input id="so_x">
+</div>
+
+<div class="sec hide" id="sec-media">
+<h2>Media — Videos, Podcast &amp; the Front Page</h2>
+<p class="small" id="front_note"></p>
+<label>Videos on the website</label>
+<div id="md_list"></div>
+<label>Add a video — Title</label><input id="md_title">
+<label>Video link</label><input id="md_link">
+<button class="small" onclick="addVideo()">Add video</button>
+<label>Podcast — Title (plays on the front of the website)</label><input id="pc_title">
+<label>Podcast link</label><input id="pc_link">
+</div>
+
+<div class="sec hide" id="sec-deposits">
+<h2>Deposits</h2>
+<div id="dep_list"></div>
+<label>Create a deposit link — Amount (USD)</label><input id="dep_amt" placeholder="e.g. 125.00">
+<label>Customer or ride label (optional)</label><input id="dep_label">
+<label>Receiving method</label>
+<select id="dep_method"><option value="venmo">Business Venmo — saved Venmo destination</option><option value="bank">Bank transfer — saved receiving option</option></select>
+<button class="small" onclick="addDeposit()">Create deposit link</button>
+<p class="small">Payments are not verified in this app. Paying a deposit does not confirm a ride.</p>
+</div>
+
+<div class="sec hide" id="sec-settings">
+<h2>Settings</h2>
+<label>Business name</label><input id="f_business">
+<label>Owner</label><input id="f_owner">
+<label>Primary phone (text)</label><input id="f_phone_text">
+<label>Second phone</label><input id="f_phone_main">
+<label>Services (one per line)</label><textarea id="f_services" rows="6"></textarea>
+<label>Pricing note</label><textarea id="f_pricing" rows="2"></textarea>
+<label>Areas (one per line)</label><textarea id="f_areas" rows="5"></textarea>
+<label>Announcement on the website</label><textarea id="f_announcement" rows="2"></textarea>
+<label>Clothing note — ER</label><textarea id="f_clothing" rows="2"></textarea>
+<label>Venmo link</label><input id="f_venmo">
+<label>Books — Heroes Who Lit The Way</label>
+<div id="booksBox"></div>
+<button class="small" onclick="addBook()">Add a book</button>
+</div>
+
+<div style="margin-top:22px;border-top:1px solid #3a5a8c;padding-top:14px;">
+<button onclick="prepareUpdate()">Prepare my update</button>
 <div id="upd_box" class="hide">
-<p class="small">Here is your updated settings text. Give it to King Akbar and he puts it live on the website, word for word:</p>
+<p class="small">Here is your full updated board text. Give it to King Akbar and he puts it live on the website, word for word:</p>
 <div class="codebox" id="upd_code"></div>
 </div>
-</div>
-<div class="sec">
-<button onclick="signOut()">Sign out</button>
+<button class="ghost" onclick="signOut()">Sign out</button>
 </div>
 </div>
 
@@ -77,7 +189,7 @@ a{color:#d4af37;}
 <script>
 var LOCK_HASH = "";
 var LOCK_USER = "";
-var SETTINGS = null;
+var S = null, B = null;
 function sha(str){return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");});}
 function stored(){try{return JSON.parse(localStorage.getItem("ts_owner_lock")||"null");}catch(e){return null;}}
 function lock(){var s=stored(); if(LOCK_HASH) return {h:LOCK_HASH,u:LOCK_USER}; return s;}
@@ -103,32 +215,117 @@ function doLogin(){
    else { m.textContent="That username and password do not match. Try again."; }
  });
 }
+var TABS=[["overview","Overview"],["requests","Ride Requests"],["drivers","Drivers"],["vehicles","Vehicles"],["dispatch","Dispatch Status"],["content","Website Content"],["media","Media"],["deposits","Deposits"],["settings","Settings"]];
+function show(id){TABS.forEach(function(t){document.getElementById("sec-"+t[0]).classList.toggle("hide",t[0]!==id);}); Array.from(document.getElementById("tabs").children).forEach(function(b,i){b.classList.toggle("on",TABS[i][0]===id);}); window.scrollTo(0,0);}
+function lines(id){return document.getElementById(id).value.split("\n").map(function(s){return s.trim();}).filter(function(s){return s.length>0;});}
+function esc(s){return (s==null?"":String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function drawOverview(){
+ document.getElementById("st_req").textContent=B.requests.length;
+ document.getElementById("st_pen").textContent=B.requests.filter(function(r){return r.status==="Pending approval";}).length;
+ document.getElementById("st_drv").textContent=B.drivers.filter(function(d){return d.active;}).length;
+ document.getElementById("st_veh").textContent=B.vehicles.length;
+ var notes=[];
+ var pend=B.requests.filter(function(r){return r.status==="Pending approval";}).length;
+ if(pend) notes.push(pend+" ride requests are waiting for approval.");
+ if(!B.drivers.some(function(d){return d.active;})) notes.push("No drivers are active.");
+ if(B.requests.some(function(r){return !r.driver;})) notes.push("The dispatch records need a driver assignment.");
+ document.getElementById("attn").innerHTML="<b>Needs attention</b><br>"+(notes.length?notes.join(" "):"All clear.");
+}
+function drawRequests(){
+ var q=(document.getElementById("rq_search").value||"").toLowerCase(), po=document.getElementById("rq_pend").checked, un=document.getElementById("rq_unas").checked;
+ var html="<table><tr><th>Request</th><th>Date</th><th>Driver</th><th>Status</th><th></th></tr>";
+ B.requests.forEach(function(r,i){
+   if(q && (r.id.toLowerCase().indexOf(q)<0)) return;
+   if(po && r.status!=="Pending approval") return;
+   if(un && r.driver) return;
+   html+="<tr><td>"+esc(r.id)+"<br><span class='small'>"+esc(r.passengers)+" passengers</span></td><td>"+esc(r.date)+"</td><td>"+(r.driver?esc(r.driver):"—")+"</td><td>"+esc(r.status)+"</td><td><button class='small' onclick='cycleStatus("+i+")'>Change status</button> <button class='small' onclick='assignDriver("+i+")'>Assign driver</button></td></tr>";
+ });
+ html+="</table>";
+ document.getElementById("rq_list").innerHTML=html;
+}
+function cycleStatus(i){var order=["Pending approval","Approved","Completed","Cancelled"]; var r=B.requests[i]; var n=order.indexOf(r.status); r.status=order[(n+1)%order.length]; drawRequests(); drawOverview(); drawDispatch();}
+function assignDriver(i){var names=B.drivers.map(function(d){return d.name;}); if(!names.length){alert("Add a driver first.");return;} var cur=B.requests[i].driver; var idx=names.indexOf(cur); B.requests[i].driver=names[(idx+1)%names.length]; drawRequests(); drawDispatch();}
+function addRequest(){var id=document.getElementById("rq_id").value.trim(); if(!id) return; B.requests.push({id:id,date:document.getElementById("rq_date").value.trim(),passengers:parseInt(document.getElementById("rq_pax").value||"1",10),status:"Pending approval",driver:""}); drawRequests(); drawOverview(); drawDispatch();}
+function drawDrivers(){
+ var html="<table><tr><th>Driver</th><th>Contact</th><th>Active</th><th>Available</th><th>Vehicle</th><th>Rides</th></tr>";
+ B.drivers.forEach(function(d,i){ html+="<tr><td>"+esc(d.name)+"</td><td>"+esc(d.contact)+"</td><td><input type='checkbox' style='width:auto;' "+(d.active?"checked":"")+" onchange='B.drivers["+i+"].active=this.checked;drawOverview();'></td><td><input type='checkbox' style='width:auto;' "+(d.available?"checked":"")+" onchange='B.drivers["+i+"].available=this.checked;'></td><td>"+(d.vehicle?esc(d.vehicle):"—")+"</td><td>"+d.rides+"</td></tr>"; });
+ html+="</table>";
+ document.getElementById("dr_list").innerHTML=html;
+}
+function addDriver(){var n=document.getElementById("dr_name").value.trim(); if(!n) return; B.drivers.push({name:n,contact:document.getElementById("dr_contact").value.trim(),active:false,available:false,vehicle:"",rides:0}); drawDrivers(); drawOverview();}
+function drawVehicles(){
+ var box=document.getElementById("vh_list");
+ if(!B.vehicles.length){box.innerHTML="<p class='small'>No vehicles yet. Add your first vehicle to start dispatching rides.</p>";return;}
+ var html="<table><tr><th>Vehicle</th><th>Type</th><th>Seats</th><th>Driver</th><th>Status</th></tr>";
+ B.vehicles.forEach(function(v){ html+="<tr><td>"+esc(v.name)+"</td><td>"+esc(v.type)+"</td><td>"+v.seats+"</td><td>"+(v.driver?esc(v.driver):"—")+"</td><td>"+esc(v.status||"Available")+"</td></tr>"; });
+ html+="</table>"; box.innerHTML=html;
+}
+function addVehicle(){var n=document.getElementById("vh_name").value.trim(); if(!n) return; B.vehicles.push({name:n,type:document.getElementById("vh_type").value.trim(),seats:parseInt(document.getElementById("vh_seats").value||"4",10),driver:"",status:"Available"}); drawVehicles(); drawOverview();}
+function drawDispatch(){
+ var html="<table><tr><th>Service request</th><th>Driver</th><th>Status</th><th>Vehicle</th><th>Updated</th></tr>";
+ B.requests.forEach(function(r){ html+="<tr><td>"+esc(r.id)+"</td><td>"+(r.driver?esc(r.driver):"—")+"</td><td>"+(r.status==="Pending approval"?"Approval pending":esc(r.status))+"</td><td>—</td><td>"+esc(r.date)+"</td></tr>"; });
+ html+="</table>";
+ document.getElementById("dp_list").innerHTML=html;
+}
+function drawContent(){
+ var html="";
+ B.content_services.forEach(function(sv,i){ html+="<div class='item'><b>"+esc(sv.title)+"</b><br><span class='small'>"+esc(sv.kind)+"</span><br><button class='small' onclick='B.content_services.splice("+i+",1);drawContent();'>Delete</button></div>"; });
+ document.getElementById("ct_list").innerHTML=html;
+ document.getElementById("so_fb").value=B.social.facebook||""; document.getElementById("so_ig").value=B.social.instagram||""; document.getElementById("so_tt").value=B.social.tiktok||""; document.getElementById("so_yt").value=B.social.youtube||""; document.getElementById("so_x").value=B.social.x||"";
+}
+function addContentService(){var t=document.getElementById("ct_title").value.trim(); if(!t) return; B.content_services.push({title:t,kind:document.getElementById("ct_kind").value.trim()||"Standard"}); drawContent();}
+function drawMedia(){
+ var html="";
+ (S.videos||[]).forEach(function(v,i){ html+="<div class='item'><b>"+esc(v.title)+"</b><br><a href='"+esc(v.link)+"' target='_blank'>"+esc(v.link)+"</a><br><button class='small' onclick='S.videos.splice("+i+",1);drawMedia();'>Remove</button></div>"; });
+ document.getElementById("md_list").innerHTML=html;
+ document.getElementById("front_note").textContent=B.front_note||"";
+ document.getElementById("pc_title").value=(B.podcast&&B.podcast.title)||""; document.getElementById("pc_link").value=(B.podcast&&B.podcast.link)||"";
+}
+function addVideo(){var t=document.getElementById("md_title").value.trim(), l=document.getElementById("md_link").value.trim(); if(!t||!l) return; S.videos.push({title:t,link:l}); drawMedia();}
+function drawDeposits(){
+ var html="";
+ B.deposits.forEach(function(d,i){ html+="<div class='item'><b>$"+esc(d.amount)+"</b> — "+esc(d.bank)+"<br><span class='small'>Status: "+esc(d.status)+" · Created "+esc(d.created)+"</span><br><button class='small' onclick='B.deposits.splice("+i+",1);drawDeposits();'>Revoke</button></div>"; });
+ html+="<p class='small'>Venmo: <a href='"+esc(B.venmo)+"' target='_blank'>"+esc(B.venmo)+"</a></p>";
+ document.getElementById("dep_list").innerHTML=html;
+}
+function addDeposit(){var a=document.getElementById("dep_amt").value.trim(); if(!a) return; var m=document.getElementById("dep_method").value; B.deposits.push({amount:a,bank:(m==="venmo"?"Business Venmo":"Bank transfer"),status:"Active",created:"new"}); drawDeposits();}
+function bookRow(b){
+ var d=document.createElement("div"); d.className="item book-row";
+ d.innerHTML="<label>Book title</label><input class='b_title'><label>Price</label><input class='b_price'><label>Amazon link</label><input class='b_link'><button class='small' type='button'>Remove</button>";
+ d.querySelector(".b_title").value=b.title||""; d.querySelector(".b_price").value=b.price||""; d.querySelector(".b_link").value=b.link||"";
+ d.querySelector("button").onclick=function(){d.remove();};
+ return d;
+}
+function addBook(){document.getElementById("booksBox").appendChild(bookRow({}));}
+function drawSettings(){
+ document.getElementById("f_business").value=S.business||""; document.getElementById("f_owner").value=S.owner||"";
+ document.getElementById("f_phone_text").value=S.phone_text||""; document.getElementById("f_phone_main").value=S.phone_main||"";
+ document.getElementById("f_services").value=(S.services||[]).join("\n"); document.getElementById("f_pricing").value=S.pricing_note||"";
+ document.getElementById("f_areas").value=(S.areas||[]).join("\n"); document.getElementById("f_announcement").value=S.announcement||"";
+ document.getElementById("f_clothing").value=S.clothing_note||""; document.getElementById("f_venmo").value=B.venmo||"";
+ var bb=document.getElementById("booksBox"); bb.innerHTML=""; (S.books||[]).forEach(function(b){bb.appendChild(bookRow(b));});
+}
 function openRoom(){
  document.getElementById("loginCard").classList.add("hide");
  document.getElementById("setupCard").classList.add("hide");
  document.getElementById("roomCard").classList.remove("hide");
- fetch("../owner-settings.json").then(function(r){return r.json();}).then(function(j){
-   SETTINGS=j;
-   var html="";
-   html+="<div class='row'><b>Business:</b> "+j.business+"</div>";
-   html+="<div class='row'><b>Owner:</b> "+j.owner+"</div>";
-   html+="<div class='row'><b>Main phone:</b> "+j.phone_main+"</div>";
-   html+="<div class='row'><b>Text phone:</b> "+j.phone_text+"</div>";
-   html+="<div class='row'><b>Areas:</b> "+j.areas.join(", ")+"</div>";
-   html+="<div class='row'><b>Services:</b> "+j.services.join(", ")+"</div>";
-   html+="<div class='row'><b>Announcement:</b> "+j.announcement+"</div>";
-   html+="<div class='sec'><h2>Books — Heroes Who Lit The Way</h2>";
-   j.books.forEach(function(b){ html+="<div class='row'><b>"+b.title+":</b> "+b.price+" — "+b.link+"</div>"; });
-   html+="</div>";
-   document.getElementById("settingsView").innerHTML=html;
-   document.getElementById("ann_edit").value=j.announcement;
- }).catch(function(){ document.getElementById("settingsView").innerHTML="<div class='row'>Your settings file could not be read right now.</div>"; });
+ var tabs=document.getElementById("tabs"); tabs.innerHTML="";
+ TABS.forEach(function(t,i){ var b=document.createElement("button"); b.textContent=t[1]; if(i===0)b.className="on"; b.onclick=function(){show(t[0]);}; tabs.appendChild(b); });
+ Promise.all([fetch("../owner-settings.json").then(function(r){return r.json();}), fetch("../owner-board.json").then(function(r){return r.json();})]).then(function(res){
+   S=res[0]; B=res[1];
+   drawOverview(); drawRequests(); drawDrivers(); drawVehicles(); drawDispatch(); drawContent(); drawMedia(); drawDeposits(); drawSettings();
+ }).catch(function(){ document.getElementById("attn").textContent="The board data could not be loaded. Tell King Akbar."; });
 }
 function prepareUpdate(){
- if(!SETTINGS) return;
- var copy=JSON.parse(JSON.stringify(SETTINGS));
- copy.announcement=document.getElementById("ann_edit").value;
- document.getElementById("upd_code").textContent=JSON.stringify(copy,null,2);
+ S.business=document.getElementById("f_business").value; S.owner=document.getElementById("f_owner").value;
+ S.phone_text=document.getElementById("f_phone_text").value; S.phone_main=document.getElementById("f_phone_main").value;
+ S.services=lines("f_services"); S.pricing_note=document.getElementById("f_pricing").value;
+ S.areas=lines("f_areas"); S.announcement=document.getElementById("f_announcement").value; S.clothing_note=document.getElementById("f_clothing").value;
+ S.books=Array.from(document.querySelectorAll(".book-row")).map(function(d){return {title:d.querySelector(".b_title").value, price:d.querySelector(".b_price").value, link:d.querySelector(".b_link").value};});
+ B.venmo=document.getElementById("f_venmo").value;
+ B.social={facebook:document.getElementById("so_fb").value, instagram:document.getElementById("so_ig").value, tiktok:document.getElementById("so_tt").value, youtube:document.getElementById("so_yt").value, x:document.getElementById("so_x").value};
+ B.podcast={title:document.getElementById("pc_title").value, link:document.getElementById("pc_link").value};
+ document.getElementById("upd_code").textContent="=== owner-settings.json ===\n"+JSON.stringify(S,null,2)+"\n\n=== owner-board.json ===\n"+JSON.stringify(B,null,2);
  document.getElementById("upd_box").classList.remove("hide");
 }
 function signOut(){ location.reload(); }
