@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Sign-In — Traveling Star LLC</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:#0b1e3a;color:#f5f0e1;}
+.wrap{max-width:520px;margin:0 auto;padding:32px 20px 60px;}
+h1{color:#d4af37;font-size:26px;text-align:center;margin:10px 0 4px;}
+.sub{text-align:center;color:#cfd8e3;font-size:15px;margin-bottom:24px;}
+.card{background:#10294f;border:1px solid #d4af37;border-radius:10px;padding:22px;}
+label{display:block;font-size:14px;color:#d4af37;margin:14px 0 6px;}
+input,textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:6px;border:1px solid #3a5a8c;background:#0b1e3a;color:#fff;font-size:16px;}
+button{width:100%;margin-top:20px;padding:14px;background:#d4af37;color:#0b1e3a;border:none;border-radius:6px;font-size:17px;font-weight:bold;cursor:pointer;}
+.msg{margin-top:14px;font-size:14px;color:#ffb3b3;min-height:18px;text-align:center;}
+.codebox{background:#000;color:#7CFC98;font-family:monospace;font-size:12px;word-break:break-all;padding:12px;border-radius:6px;margin-top:12px;}
+.sec{margin-top:18px;border-top:1px solid #3a5a8c;padding-top:12px;}
+.sec h2{color:#d4af37;font-size:18px;margin:0 0 8px;}
+.row{font-size:15px;margin:5px 0;}
+.row b{color:#fff;}
+a{color:#d4af37;}
+.hide{display:none;}
+.small{font-size:13px;color:#cfd8e3;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Traveling Star LLC</h1>
+<div class="sub">Owner Sign-In — Website Settings</div>
+
+<div class="card" id="setupCard">
+<h2 style="color:#d4af37;margin-top:0;">Set up your owner sign-in</h2>
+<p class="small">This is the first time. Choose your own username and password for your website settings. Your password is never sent anywhere — this page turns it into a lock code, and only the lock code goes into the site.</p>
+<label>Your username</label>
+<input id="su_user" autocomplete="username">
+<label>Your password</label>
+<input id="su_pass" type="password" autocomplete="new-password">
+<label>Type the password again</label>
+<input id="su_pass2" type="password" autocomplete="new-password">
+<button onclick="doSetup()">Create my sign-in</button>
+<div class="msg" id="su_msg"></div>
+<div id="su_code" class="hide">
+<p class="small">Your sign-in is ready on this device. Give King Akbar this lock code so he can lock it into the website for every device:</p>
+<div class="codebox" id="su_codebox"></div>
+</div>
+</div>
+
+<div class="card hide" id="loginCard">
+<label>Username</label>
+<input id="li_user" autocomplete="username">
+<label>Password</label>
+<input id="li_pass" type="password" autocomplete="current-password">
+<button onclick="doLogin()">Sign in to my settings</button>
+<div class="msg" id="li_msg"></div>
+</div>
+
+<div class="card hide" id="roomCard">
+<h2 style="color:#d4af37;margin-top:0;">Your Website Settings</h2>
+<div id="settingsView"></div>
+<div class="sec">
+<h2>Announcement on the website</h2>
+<textarea id="ann_edit" rows="2"></textarea>
+<button onclick="prepareUpdate()">Prepare this update</button>
+<div id="upd_box" class="hide">
+<p class="small">Here is your updated settings text. Give it to King Akbar and he puts it live on the website, word for word:</p>
+<div class="codebox" id="upd_code"></div>
+</div>
+</div>
+<div class="sec">
+<button onclick="signOut()">Sign out</button>
+</div>
+</div>
+
+<p style="text-align:center;margin-top:22px;"><a href="../">Back to the homepage</a> &nbsp;·&nbsp; <a href="tel:+12528865996">Call 252-886-5996</a></p>
+</div>
+<script>
+var LOCK_HASH = "";
+var LOCK_USER = "";
+var SETTINGS = null;
+function sha(str){return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");});}
+function stored(){try{return JSON.parse(localStorage.getItem("ts_owner_lock")||"null");}catch(e){return null;}}
+function lock(){var s=stored(); if(LOCK_HASH) return {h:LOCK_HASH,u:LOCK_USER}; return s;}
+function init(){var L=lock(); if(L&&L.h){document.getElementById("setupCard").classList.add("hide");document.getElementById("loginCard").classList.remove("hide");} }
+function doSetup(){
+ var u=document.getElementById("su_user").value.trim(), p=document.getElementById("su_pass").value, p2=document.getElementById("su_pass2").value, m=document.getElementById("su_msg");
+ if(!u||!p){m.textContent="Put in a username and a password.";return;}
+ if(p!==p2){m.textContent="The two passwords do not match. Type them again.";return;}
+ sha(u.toLowerCase()+":"+p).then(function(h){
+   localStorage.setItem("ts_owner_lock", JSON.stringify({u:u.toLowerCase(),h:h}));
+   document.getElementById("su_codebox").textContent="LOCK_USER = \""+u.toLowerCase()+"\"  LOCK_HASH = \""+h+"\"";
+   document.getElementById("su_code").classList.remove("hide");
+   m.style.color="#7CFC98"; m.textContent="Your sign-in is set on this device. Now sign in below.";
+   document.getElementById("setupCard").classList.add("hide");
+   document.getElementById("loginCard").classList.remove("hide");
+ });
+}
+function doLogin(){
+ var u=document.getElementById("li_user").value.trim().toLowerCase(), p=document.getElementById("li_pass").value, m=document.getElementById("li_msg");
+ var L=lock(); if(!L){m.textContent="No sign-in is set up yet.";return;}
+ sha(u+":"+p).then(function(h){
+   if(u===L.u && h===L.h){ openRoom(); }
+   else { m.textContent="That username and password do not match. Try again."; }
+ });
+}
+function openRoom(){
+ document.getElementById("loginCard").classList.add("hide");
+ document.getElementById("setupCard").classList.add("hide");
+ document.getElementById("roomCard").classList.remove("hide");
+ fetch("../owner-settings.json").then(function(r){return r.json();}).then(function(j){
+   SETTINGS=j;
+   var html="";
+   html+="<div class='row'><b>Business:</b> "+j.business+"</div>";
+   html+="<div class='row'><b>Owner:</b> "+j.owner+"</div>";
+   html+="<div class='row'><b>Main phone:</b> "+j.phone_main+"</div>";
+   html+="<div class='row'><b>Text phone:</b> "+j.phone_text+"</div>";
+   html+="<div class='row'><b>Areas:</b> "+j.areas.join(", ")+"</div>";
+   html+="<div class='row'><b>Services:</b> "+j.services.join(", ")+"</div>";
+   html+="<div class='row'><b>Announcement:</b> "+j.announcement+"</div>";
+   html+="<div class='sec'><h2>Books — Heroes Who Lit The Way</h2>";
+   j.books.forEach(function(b){ html+="<div class='row'><b>"+b.title+":</b> "+b.price+" — "+b.link+"</div>"; });
+   html+="</div>";
+   document.getElementById("settingsView").innerHTML=html;
+   document.getElementById("ann_edit").value=j.announcement;
+ }).catch(function(){ document.getElementById("settingsView").innerHTML="<div class='row'>Your settings file could not be read right now.</div>"; });
+}
+function prepareUpdate(){
+ if(!SETTINGS) return;
+ var copy=JSON.parse(JSON.stringify(SETTINGS));
+ copy.announcement=document.getElementById("ann_edit").value;
+ document.getElementById("upd_code").textContent=JSON.stringify(copy,null,2);
+ document.getElementById("upd_box").classList.remove("hide");
+}
+function signOut(){ location.reload(); }
+init();
+</script>
+</body>
+</html>
