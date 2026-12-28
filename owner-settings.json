@@ -5,10 +5,20 @@
   "phone_text": "252-886-5996",
   "areas": ["Rocky Mount", "Wilson", "Greenville", "Tarboro", "Raleigh-Durham"],
   "services": ["Contracts", "Rubbish removal", "Pickups", "Drop-offs", "Deliveries", "Pre-booked rides"],
+  "pricing_note": "Pricing is by call or text — no set prices on the page.",
   "announcement": "Earth Ruler clothing coming soon.",
+  "clothing_note": "ER clothing line — quotes on paper first; nothing goes public until the owner says.",
   "books": [
     {"title": "Little Lanterns", "price": "$11.50", "link": "https://www.amazon.com/dp/B0HMZTLRKQ"},
     {"title": "Torch-Bearers", "price": "$13.50", "link": "https://www.amazon.com/dp/B0HNH1LK61"},
     {"title": "Still Burning", "price": "$15.00", "link": "https://www.amazon.com/dp/B0HMZR3RCJ"}
+  ],
+  "videos": [
+    {"title": "Part 1", "link": "https://www.instagram.com/p/DhOSb8YxxB9/"},
+    {"title": "The Knight's Run", "link": "https://youtube.com/shorts/i3PtJZcf3Po"},
+    {"title": "Part 2", "link": "https://youtube.com/shorts/MLnmnMRK_HI"},
+    {"title": "The Builders", "link": "https://youtube.com/shorts/0t3AkMxufRU"},
+    {"title": "Fairy Tale Complete", "link": "https://youtube.com/shorts/1VEaiqKd610"},
+    {"title": "The Spear Guard", "link": "https://youtube.com/shorts/wEz7huvVdew"}
   ]
 }
